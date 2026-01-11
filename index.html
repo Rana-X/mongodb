@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | Congodb</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #00684A;
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #00684A;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00684A;
+            box-shadow: 0 0 0 3px rgba(0, 104, 74, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #00684A;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-login:hover {
+            background: #005a3e;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .links a {
+            color: #00684A;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            margin: 15px 0;
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* Hacked message overlay */
+        .hacked-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hacked-overlay.show {
+            display: flex;
+        }
+
+        .hacked-title {
+            color: #ff4444;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hacked-message {
+            color: white;
+            font-size: 20px;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hacked-warning {
+            color: #ffc107;
+            font-size: 18px;
+            max-width: 600px;
+            line-height: 1.6;
+            padding: 20px;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .security-tips {
+            color: #4CAF50;
+            font-size: 16px;
+            text-align: left;
+            max-width: 500px;
+        }
+
+        .security-tips h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .security-tips ul {
+            list-style: none;
+        }
+
+        .security-tips li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .security-tips li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+        }
+
+        .training-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff9800;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginForm">
+        <div class="logo">
+            <h1>
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+                Congodb
+            </h1>
+        </div>
+        <h2>Log in to your account</h2>
+        <form onsubmit="showHacked(event)">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-login">Log In</button>
+        </form>
+        <div class="links">
+            <a href="#">Forgot password?</a>
+            <div class="divider">Don't have an account? <a href="#">Sign up</a></div>
+        </div>
+    </div>
+
+    <div class="hacked-overlay" id="hackedOverlay">
+        <div class="hacked-title">You Have Been Hacked!</div>
+        <div class="hacked-message">
+            This was a simulated phishing attack as part of security awareness training.
+        </div>
+        <div class="hacked-warning">
+            <strong>Always verify email links before clicking!</strong><br>
+            This could have been a real attack. Your credentials would have been stolen.
+        </div>
+        <div class="security-tips">
+            <h3>Security Tips:</h3>
+            <ul>
+                <li>Always check the URL before entering credentials</li>
+                <li>Look for HTTPS and valid certificates</li>
+                <li>Be suspicious of unexpected login requests</li>
+                <li>Verify emails from your IT department</li>
+                <li>When in doubt, go directly to the official website</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="training-badge">Security Training Exercise</div>
+
+    <script>
+        function showHacked(e) {
+            e.preventDefault();
+            document.getElementById('hackedOverlay').classList.add('show');
+        }
+    </script>
+</body>
+</html>
